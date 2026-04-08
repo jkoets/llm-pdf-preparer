@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pdf-preparer"
+version = "0.1.0"
+description = "Preprocess large PDFs for efficient LLM consumption"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+
+dependencies = [
+    "pymupdf>=1.24.0",
+    "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+ocr = [
+    "pytesseract>=0.3.10",
+]
+mcp = [
+    "mcp>=1.0.0",
+]
+serve = [
+    "mcp>=1.0.0",
+    "uvicorn>=0.20.0",
+    "starlette>=0.27.0",
+]
+all = [
+    "pytesseract>=0.3.10",
+    "mcp>=1.0.0",
+    "uvicorn>=0.20.0",
+    "starlette>=0.27.0",
+]
+
+[project.scripts]
+pdf-prep = "pdf_preparer.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pdf_preparer"]
